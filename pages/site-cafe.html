@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma & Fogo - Café e Acessórios</title>
+    <style>
+        /* Reset básico */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica', sans-serif; }
+        
+        :root {
+            --dark-coffee: #1A1512;
+            --light-coffee: #603c30;
+            --accent-gold: #D4A373;
+            --text-light: #F3EFE9;
+        }
+
+        body { background-color: var(--dark-coffee); color: var(--text-light); line-height: 1.6; }
+
+        /* Hero Section */
+        header {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1497935586341-b67aef14dc2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(26, 21, 18, 0.95) 100%);
+        }
+
+        h1 { 
+            font-size: 3.5rem; margin-bottom: 10px; font-family: 'Georgia', serif; letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle { 
+            font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Enhanced button with ripple effect */
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--dark-coffee);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-gold:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-gold:hover { 
+            transform: scale(1.05); 
+            background-color: #fff; 
+            color: var(--accent-gold);
+            box-shadow: 0 5px 20px rgba(212, 163, 115, 0.5);
+        }
+
+        /* Seções */
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        
+        .highlight-text {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent-gold);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        section p {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        /* Grid de Produtos */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background-color: #261e1b;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(212, 163, 115, 0.1);
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--accent-gold); }
+
+        .card-img {
+            background-color: #3d3633;
+            /* Usando imagem como background para manter compatibilidade com divs e img tags */
+            background-image: url('./Café Mamão Amarelo.png');
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease-in-out, opacity 0.3s;
+        }
+
+        .card-img:hover {
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        /* Shadow enhancement */
+        .card {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 8px 25px rgba(212, 163, 115, 0.4);
+            border-color: var(--accent-gold);
+        }
+
+        .card-content { padding: 30px; }
+        .card h3 { margin-bottom: 10px; font-size: 1.4rem; }
+        .price { color: var(--accent-gold); font-weight: bold; font-size: 1.2rem; display: block; margin-top: 15px; }
+
+        /* Formulário Final */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, rgba(212, 163, 115, 0.8) 50%, rgba(212, 163, 115, 0.4) 100%);
+            color: var(--dark-coffee);
+            text-align: center;
+            border-radius: 15px;
+            padding: 60px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        form input {
+            padding: 15px;
+            margin: 10px;
+            width: 250px;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        form input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.4);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-section button {
+            background: linear-gradient(135deg, var(--dark-coffee) 0%, #2d2521 100%) !important;
+            color: white !important;
+            padding: 16px 48px !important;
+            font-size: 1.1rem !important;
+            margin-top: 10px !important;
+        }
+
+        .cta-section button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4) !important;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <header>
+        <div>
+            <h1>Sinta a alma do café<br>em cada xícara.</h1>
+            <p class="subtitle">Grãos selecionados e acessórios de precisão para o barista caseiro.</p>
+            <a href="#ofertas" class="btn-gold">Quero Experimentar</a>
+        </div>
+    </header>
+
+    <!-- Sobre -->
+    <section>
+        <div style="text-align: center;">
+            <h2 class="highlight-text">🏆 Selecionados Direto à Fazenda</h2>
+            <p>Sem intermediários, apenas pura essência. Trabalhamos com produtores éticos para trazer notas exóticas e um café de verdade para a sua casa.</p>
+        </div>
+    </section>
+
+    <!-- Produtos Grãos -->
+    <section id="ofertas">
+        <h2 class="highlight-text">Nossos Destaques</h2>
+        <div class="grid-container">
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="./Café Mamão Amarelo.png" alt="Café Mamão Amarelo - notas de chocolate e frutas vermelhas" class="card-img" style="background-image: url('./Café Mamão Amarelo.png'); background-size: cover; background-position: center;">
+                <div class="card-content">
+                    <h3>Mamão Amarelo</h3>
+                    <p>Anotas de chocolate belga, caramelo e frutas vermelhas.</p>
+                    <span class="price">R$ 24,90</span>
+                    <br>
+                    <a href="#" style="color:white; text-decoration:underline;">Comprar →</a>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="./Café Córrego da Figueira.png" alt="Café Córrego da Figueira - tostado escuro e intenso" class="card-img" style="background-image: url('./Café Córrego da Figueira.png'); background-size: cover; background-position: center;">
+                <div class="card-content">
+                    <h3>Córrego da Figueira</h3>
+                    <p>Tostado escuro, intenso e adocicado. O sabor clássico.</p>
+                    <span class="price">R$ 28,90</span>
+                    <br>
+                    <a href="#" style="color:white; text-decoration:underline;">Comprar →</a>
+                </div>
+            </div>
+             <!-- Card 3 -->
+             <div class="card">
+                <img src="./Café Blend Artesanal 2.png" alt="Café Blend Artesanal - equilíbrio perfeito entre corpo e acidez" class="card-img" style="background-image: url('./Café Blend Artesanal 2.png'); background-size: cover; background-position: center;">
+                <div class="card-content">
+                    <h3>Blend Artesanal</h3>
+                    <p>Ao equilíbrio perfeito entre corpo e acidez, para todos os tipos.</p>
+                    <span class="price">R$ 22,90</span>
+                    <br>
+                    <a href="#" style="color:white; text-decoration:underline;">Comprar →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acessórios -->
+    <section id="acessorios">
+        <h2 class="highlight-text">O Kit do Barista Caseiro</h2>
+        <p style="text-align: center; margin-bottom: 40px;">Tenha o controle total da moagem e extração.</p>
+        
+        <div class="grid-container">
+            <div class="card">
+                <img src="./Moedor Eletrico.png" alt="Moedor Elétrico Premium - café italiano e espresso" class="card-img" style="background-image: url('./Moedor Eletrico.png'); background-size: cover; background-position: center;">
+                <div class="card-content">
+                    <h3>Moedor Elétrico Premium</h3>
+                    <p>Máquinas de alta potência para café italiano e espresso.</p>
+                    <span class="price">A partir de R$ 89,90</span>
+                </div>
+            </div>
+             <div class="card">
+                <img src="./Moedor Manual 2.png" alt="Moedor Manual - café artesanal" class="card-img" style="background-image: url('./Moedor Manual 2.png'); background-size: cover; background-position: center;">
+                <div class="card-content">
+                    <h3>Moedor Manual</h3>
+                    <p>A simplicidade de bater o grão para um café artesanal.</p>
+                    <span class="price">A partir de R$ 49,90</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <div class="cta-section" id="contato">
+        <h2>Precisa de um café especial hoje?</h2>
+        <p>Inscrição na lista VIP: 15% OFF na primeira compra.</p>
+        <form action="#">
+            <input type="text" placeholder="Seu Nome">
+            <input type="email" placeholder="Seu E-mail">
+            <button type="submit" class="btn-gold" style="border:none; cursor:pointer;">Inscrever-se Agora</button>
+        </form>
+    </div>
+
+</body>
+</html>
+
+
+
