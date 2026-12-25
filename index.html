@@ -1,24 +1,118 @@
-﻿<!DOCTYPE html>
-<html lang=\"pt-BR\">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-    <meta charset=\"UTF-8\">
-    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-    <title>Café & Moedores</title>
-    <!-- CSS Global -->
-    <link href=\"css/_shared/globals.css\" rel=\"stylesheet\">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma &amp; Fogo — Cafés Especiais e Acessórios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/_shared/globals.css">
 </head>
 <body>
-    <nav class=\"navbar\">
-        <ul class=\"nav-links\">
-            <li><a href=\"#\">Início</a></li>
-            <li><a href=\"pages/sobre.html\">Sobre</a></li>
-            <li><a href=\"pages/site-cafe.html\">Café</a></li>
-        </ul>
-    </nav>
+    <div id="shared-navbar"></div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">Torrefação Artesanal • Porto Alegre / RS</span>
+            <h1>Sinta a alma do café <em>em cada xícara.</em></h1>
+            <p class="subtitle">
+                Grãos especiais torrados sob demanda com rastreabilidade completa e acessórios de precisão para o barista caseiro.
+            </p>
+            <div class="hero-actions">
+                <a href="pages/catalogo.html" class="btn btn-gold">Explorar Catálogo</a>
+                <a href="#destaques" class="btn btn-outline">Ver Destaques</a>
+            </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </header>
+
     <main>
-        <h1>Bem-vindo!</h1>
-        <img src=\"assets/images/moedores/Moedor Eletrico.png\" alt=\"Moedor Elétrico\">
-        <img src=\"assets/images/cafe/Café Blend Artesanal.png\" alt=\"Café Especial\">
+        <!-- Pilares da Marca (alinhados com a FAQ) -->
+        <section>
+            <div class="container">
+                <div id="home-source-banner"></div>
+                <div class="pillars-grid reveal">
+                    <div class="pillar">
+                        <div class="pillar-icon">★</div>
+                        <h3>Torra Sob Demanda</h3>
+                        <p>Grãos sempre frescos com data de torra na embalagem e validade de 12 meses fechados.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-icon">✓</div>
+                        <h3>Qualidade Certificada</h3>
+                        <p>Certificações SCA, BPF, equipe de Q-Graders e rastreabilidade completa da origem.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-icon">↗</div>
+                        <h3>Brasil &amp; Retirada POA</h3>
+                        <p>Frete grátis acima de R$ 299 para Sul/Sudeste (PAC até 5kg) ou retirada grátis em Porto Alegre.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categorias (renderizadas dinamicamente da coleção categories) -->
+        <section id="categorias">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Explore por Categoria</span>
+                    <h2>Do grão à extração</h2>
+                    <p class="section-lead">Categorias carregadas diretamente do catálogo ativo no banco de dados.</p>
+                </div>
+                <div class="categories-grid" id="categories-grid">
+                    <div class="empty-state">
+                        <h3>Carregando categorias...</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos em Destaque (renderizados dinamicamente da coleção products) -->
+        <section id="destaques">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Seleção da Torrefação</span>
+                    <h2>Nossos Destaques</h2>
+                    <p class="section-lead">Produtos marcados como destaque e ativos na coleção <code>products</code>.</p>
+                </div>
+                <div class="grid-container" id="featured-products-grid">
+                    <div class="empty-state">
+                        <h3>Carregando produtos em destaque...</h3>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 44px;">
+                    <a href="pages/catalogo.html" class="btn btn-outline">Ver Todos os Produtos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista VIP (cupom carregado dinamicamente da coleção coupons) -->
+        <section class="section-cta" id="vip">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <span class="eyebrow">Clube VIP Aroma &amp; Fogo</span>
+                    <h2>Precisa de um café especial hoje?</h2>
+                    <p id="vip-coupon-copy">
+                        Inscreva-se na lista VIP para receber novidades de torras frescas e cupons exclusivos.
+                    </p>
+                    <form class="vip-form" id="vip-form">
+                        <input type="text" name="nome" placeholder="Seu Nome" required>
+                        <input type="email" name="email" placeholder="Seu E-mail" required>
+                        <button type="submit" class="btn btn-gold">Inscrever-se</button>
+                    </form>
+                    <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="js/_shared/api.js"></script>
+    <script src="js/_shared/utils.js"></script>
+    <script src="js/home.js"></script>
 </body>
 </html>
