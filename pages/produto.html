@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto — Aroma &amp; Fogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/_shared/globals.css">
+</head>
+<body>
+    <div id="shared-navbar"></div>
+
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" id="product-breadcrumb" aria-label="Navegação estrutural">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <a href="catalogo.html">Catálogo</a>
+                <span>/</span>
+                <span>Carregando...</span>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 48px;">
+            <div class="container">
+                <div id="product-source-banner"></div>
+                <div id="product-detail-root">
+                    <div class="empty-state">
+                        <h3>Carregando detalhes do produto...</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avaliações (coleção reviews + ratingSummary) -->
+        <section id="avaliacoes" style="padding-top: 20px;">
+            <div class="container" id="product-reviews-root"></div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="../js/_shared/api.js"></script>
+    <script src="../js/_shared/utils.js"></script>
+    <script src="../js/produto.js"></script>
+</body>
+</html>

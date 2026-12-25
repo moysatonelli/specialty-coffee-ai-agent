@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo — Aroma &amp; Fogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/_shared/globals.css">
+</head>
+<body>
+    <div id="shared-navbar"></div>
+
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Navegação estrutural">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Catálogo</span>
+            </nav>
+            <span class="eyebrow">Coleção Completa</span>
+            <h1>Catálogo de Produtos</h1>
+            <p class="section-lead">Filtre por categoria, tipo de produto, moagem ou notas sensoriais.</p>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 48px;">
+            <div class="container">
+                <div id="catalog-source-banner"></div>
+
+                <!-- Chips de categoria (dinâmicos de categories) -->
+                <div class="filter-chips" id="category-chips"></div>
+
+                <!-- Barra de filtros (campos do schema products) -->
+                <div class="catalog-toolbar">
+                    <div class="filter-group">
+                        <label for="filter-search">Buscar</label>
+                        <input id="filter-search" class="input-field" type="search" placeholder="Nome, notas, origem...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-type">Tipo</label>
+                        <select id="filter-type" class="select-field">
+                            <option value="">Todos</option>
+                            <option value="coffee">Cafés Especiais</option>
+                            <option value="accessory">Acessórios e Moedores</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-grind">Moagem</label>
+                        <select id="filter-grind" class="select-field">
+                            <option value="">Todas</option>
+                            <option value="beans">Em Grãos</option>
+                            <option value="filter">Moído (Coado)</option>
+                            <option value="espresso">Moído (Espresso)</option>
+                            <option value="french_press">Moído (Prensa Francesa)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-sort">Ordenar por</label>
+                        <select id="filter-sort" class="select-field">
+                            <option value="featured">Destaques</option>
+                            <option value="price_asc">Menor preço</option>
+                            <option value="price_desc">Maior preço</option>
+                            <option value="name_asc">Nome (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="catalog-meta-bar">
+                    <span id="catalog-count">Carregando produtos...</span>
+                    <button type="button" class="chip-btn" id="clear-filters-btn">Limpar filtros</button>
+                </div>
+
+                <!-- Grid dinâmico de produtos -->
+                <div class="grid-container" id="catalog-grid">
+                    <div class="empty-state">
+                        <h3>Carregando catálogo...</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="../js/_shared/api.js"></script>
+    <script src="../js/_shared/utils.js"></script>
+    <script src="../js/catalogo.js"></script>
+</body>
+</html>

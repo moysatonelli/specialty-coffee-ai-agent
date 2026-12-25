@@ -3,6 +3,7 @@ exemploEstilizacao.html
 exemploEstilizacao_files/
 docs/mapeamento_arquivos.md
 docs/PUBLICO_ATENDIMENTO.txt
+docs/especificacao-telas-frontend.md
 diagram.svg
 
 # Variáveis de ambiente e segredos (essencial para o agent RAG)
