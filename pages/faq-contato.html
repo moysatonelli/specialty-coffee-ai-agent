@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ e Contato — Aroma &amp; Fogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/_shared/globals.css">
+</head>
+<body>
+    <div id="shared-navbar"></div>
+
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Navegação estrutural">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>FAQ e Contato</span>
+            </nav>
+            <span class="eyebrow">Central de Ajuda &amp; Agente RAG</span>
+            <h1>Perguntas Frequentes e Contato</h1>
+            <p class="section-lead">Consulte nossa base de conhecimento oficial ou converse com o Assistente de IA no canto inferior direito.</p>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 48px;">
+            <div class="container">
+                <div class="checkout-layout">
+                    <div>
+                        <div class="filter-chips" id="faq-chips"></div>
+                        <div id="faq-list"></div>
+                    </div>
+
+                    <aside class="info-panel" style="margin-top: 0;">
+                        <h3>Fale Conosco</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                            <strong>E-mail:</strong> <code>aroma&amp;fogo@sac.com</code><br>
+                            <strong>Telefone / WhatsApp:</strong> <code>(00) 0000-0000</code><br>
+                            <strong>Atendimento:</strong> Seg a Sex, 9h às 18h
+                        </p>
+                        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;">
+                            <strong>Loja Física AROMA &amp; FOGO:</strong><br>
+                            Avenida teste 170, Bairro Exemplo, Porto Alegre - RS, CEP 00000-000
+                        </p>
+                        <button type="button" class="btn btn-gold btn-full" id="open-rag-btn">
+                            ☕ Perguntar ao Assistente IA
+                        </button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="../js/_shared/api.js"></script>
+    <script src="../js/_shared/utils.js"></script>
+    <script src="../js/faq-contato.js"></script>
+</body>
+</html>

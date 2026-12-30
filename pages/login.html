@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar ou Criar Conta — Aroma &amp; Fogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/_shared/globals.css">
+</head>
+<body>
+    <div id="shared-navbar"></div>
+
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Navegação estrutural">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Entrar ou Criar Conta</span>
+            </nav>
+            <span class="eyebrow">Área do Cliente</span>
+            <h1>Acesse sua Conta</h1>
+            <p class="section-lead">Acompanhe pedidos, baixe sua NF-e, gerencie endereços e preferências de moagem.</p>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 48px;">
+            <div class="container">
+                <div class="auth-card">
+                    <div class="tabs-bar">
+                        <button type="button" class="tab-btn active" id="tab-login">Entrar</button>
+                        <button type="button" class="tab-btn" id="tab-register">Criar Conta (PF)</button>
+                    </div>
+
+                    <!-- Formulário Login -->
+                    <form id="login-form">
+                        <div class="form-grid">
+                            <div class="filter-group col-12">
+                                <label for="login-email">E-mail</label>
+                                <input id="login-email" name="email" class="input-field" type="email" placeholder="cliente@aromaefogo.com.br" required>
+                            </div>
+                            <div class="filter-group col-12">
+                                <label for="login-password">Senha</label>
+                                <input id="login-password" name="password" class="input-field" type="password" placeholder="••••••••" minlength="4" required>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-gold btn-full">Entrar</button>
+                            </div>
+                        </div>
+                        <p class="form-feedback" id="login-feedback" aria-live="polite"></p>
+                        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle); font-size: 0.82rem; color: var(--text-muted);">
+                            <p style="margin-bottom: 8px;">Modo preview local (seed): <code>cliente@aromaefogo.com.br</code> (qualquer senha com 4+ caracteres)</p>
+                            <button type="button" class="chip-btn" id="demo-fill-btn">Preencher conta demo PF</button>
+                        </div>
+                    </form>
+
+                    <!-- Formulário Cadastro PF -->
+                    <form id="register-form" hidden>
+                        <div class="form-grid">
+                            <div class="filter-group col-12">
+                                <label for="reg-name">Nome Completo</label>
+                                <input id="reg-name" name="name" class="input-field" type="text" minlength="2" required>
+                            </div>
+                            <div class="filter-group col-12">
+                                <label for="reg-email">E-mail</label>
+                                <input id="reg-email" name="email" class="input-field" type="email" required>
+                            </div>
+                            <div class="filter-group col-6">
+                                <label for="reg-document">CPF (obrigatório p/ NF-e)</label>
+                                <input id="reg-document" name="document" class="input-field" type="text" placeholder="000.000.000-00" required>
+                            </div>
+                            <div class="filter-group col-6">
+                                <label for="reg-phone">Telefone / WhatsApp</label>
+                                <input id="reg-phone" name="phone" class="input-field" type="tel" placeholder="(51) 99999-0000">
+                            </div>
+                            <div class="filter-group col-6">
+                                <label for="reg-password">Senha</label>
+                                <input id="reg-password" name="password" class="input-field" type="password" minlength="6" required>
+                            </div>
+                            <div class="filter-group col-6">
+                                <label for="reg-grind">Moagem Preferida</label>
+                                <select id="reg-grind" name="preferredGrind" class="select-field">
+                                    <option value="beans">Em Grãos</option>
+                                    <option value="filter">Moído (Coado)</option>
+                                    <option value="espresso">Moído (Espresso)</option>
+                                    <option value="french_press">Moído (Prensa Francesa)</option>
+                                </select>
+                            </div>
+                            <div class="col-12" style="display: flex; flex-direction: column; gap: 8px;">
+                                <label class="checkbox-row">
+                                    <input type="checkbox" name="emailEnabled" checked>
+                                    Receber comunicações por e-mail
+                                </label>
+                                <label class="checkbox-row">
+                                    <input type="checkbox" name="orderUpdates" checked>
+                                    Atualizações automáticas de pedido e rastreamento
+                                </label>
+                                <label class="checkbox-row">
+                                    <input type="checkbox" name="marketingEmails" checked>
+                                    Novidades de torras frescas e cupons exclusivos
+                                </label>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-gold btn-full">Criar Conta</button>
+                            </div>
+                        </div>
+                        <p class="form-feedback" id="register-feedback" aria-live="polite"></p>
+                    </form>
+
+                    <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-subtle); text-align: center; font-size: 0.86rem; color: var(--text-muted);">
+                        É cafeteria, restaurante, hotel ou empresa (CNPJ)?
+                        <a href="b2b-cadastro.html" style="color: var(--accent-gold); font-weight: 600;">Cadastre-se no Portal B2B →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="../js/_shared/api.js"></script>
+    <script src="../js/_shared/utils.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+</html>

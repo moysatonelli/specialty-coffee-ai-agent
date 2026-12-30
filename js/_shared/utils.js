@@ -4,7 +4,98 @@
  */
 (() => {
     const CART_STORAGE_KEY = 'aroma_fogo_cart_v1';
+    const COUPON_STORAGE_KEY = 'aroma_fogo_coupon_v1';
     let toastTimer = null;
+
+    const STORE_PICKUP_INFO = {
+        storeName: 'AROMA & FOGO - Porto Alegre',
+        storeAddress: 'Avenida teste 170, Bairro Exemplo, Porto Alegre - RS',
+        hours: 'Segunda a Sexta, 9h às 18h',
+        estimatedBusinessDaysMin: 1,
+        estimatedBusinessDaysMax: 2
+    };
+
+    const REGION_SHIPPING = {
+        sul: { states: ['RS', 'SC', 'PR'], min: 5, max: 7, pacCents: 1890, sedexCents: 3290, freeEligible: true },
+        sudeste: { states: ['SP', 'RJ', 'MG', 'ES'], min: 7, max: 10, pacCents: 2490, sedexCents: 4190, freeEligible: true },
+        centro_oeste: { states: ['DF', 'GO', 'MT', 'MS'], min: 10, max: 14, pacCents: 3190, sedexCents: 5290, freeEligible: false },
+        nordeste: { states: ['BA', 'PE', 'CE', 'RN', 'PB', 'AL', 'SE', 'MA', 'PI'], min: 12, max: 18, pacCents: 3690, sedexCents: 6190, freeEligible: false },
+        norte: { states: ['AM', 'PA', 'RO', 'RR', 'AC', 'AP', 'TO'], min: 15, max: 25, pacCents: 4290, sedexCents: 7290, freeEligible: false }
+    };
+
+    const calculateShippingByState = (uf, subtotalCents, totalWeightGrams) => {
+        const state = String(uf || '').trim().toUpperCase();
+        const region = Object.values(REGION_SHIPPING).find((r) => r.states.includes(state)) || REGION_SHIPPING.sudeste;
+        const isFreePac = region.freeEligible && subtotalCents >= 29900 && totalWeightGrams <= 5000;
+
+        return [
+            {
+                id: 'pac',
+                carrier: 'Correios PAC',
+                estimatedBusinessDaysMin: region.min,
+                estimatedBusinessDaysMax: region.max,
+                costCents: isFreePac ? 0 : region.pacCents,
+                isFreeShipping: isFreePac
+            },
+            {
+                id: 'sedex',
+                carrier: 'Correios SEDEX',
+                estimatedBusinessDaysMin: Math.max(2, region.min - 3),
+                estimatedBusinessDaysMax: Math.max(4, region.max - 3),
+                costCents: region.sedexCents,
+                isFreeShipping: false
+            }
+        ];
+    };
+
+    const loadAppliedCoupon = () => {
+        try {
+            const raw = localStorage.getItem(COUPON_STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (_err) {
+            return null;
+        }
+    };
+
+    const saveAppliedCoupon = (coupon) => {
+        if (!coupon) localStorage.removeItem(COUPON_STORAGE_KEY);
+        else localStorage.setItem(COUPON_STORAGE_KEY, JSON.stringify(coupon));
+    };
+
+    const calculateDiscountCents = (coupon, subtotalCents) => {
+        if (!coupon || !coupon.isActive) return 0;
+        if (coupon.minOrderCents && subtotalCents < coupon.minOrderCents) return 0;
+        if (coupon.discountType === 'percentage') {
+            return Math.round((subtotalCents * Number(coupon.discountValue || 0)) / 100);
+        }
+        if (coupon.discountType === 'fixed_cents') {
+            return Math.min(subtotalCents, Number(coupon.discountValue || 0));
+        }
+        return 0;
+    };
+
+    const clearCart = () => {
+        saveCart([]);
+        saveAppliedCoupon(null);
+        renderCart();
+    };
+
+    const updateCartItemQty = (index, delta) => {
+        const cart = loadCart();
+        if (!cart[index]) return;
+        const next = cart[index].quantity + delta;
+        if (next <= 0) cart.splice(index, 1);
+        else cart[index].quantity = next;
+        saveCart(cart);
+        renderCart();
+    };
+
+    const removeCartItem = (index) => {
+        const cart = loadCart();
+        cart.splice(index, 1);
+        saveCart(cart);
+        renderCart();
+    };
 
     const isSubpage = () => window.location.pathname.replace(/\\/g, '/').includes('/pages/');
     const basePath = () => (isSubpage() ? '..' : '.');
@@ -130,6 +221,12 @@
         const drawerSlot = document.getElementById('shared-cart-drawer');
 
         if (headerSlot) {
+            const user = window.AromaAPI?.getCurrentUser ? window.AromaAPI.getCurrentUser() : null;
+            const firstName = user?.name ? user.name.split(' ')[0] : null;
+            const authLinkHtml = user
+                ? `<a href="${resolvePageUrl('minha-conta.html')}" class="nav-icon-link">Olá, ${escapeHtml(firstName)}</a>`
+                : `<a href="${resolvePageUrl('login.html')}" class="nav-icon-link">Entrar</a>`;
+
             headerSlot.innerHTML = `
                 <nav class="navbar" id="navbar">
                     <div class="nav-container">
@@ -137,11 +234,13 @@
                         <ul class="nav-links">
                             <li><a href="${resolvePageUrl('index.html')}" class="${activeNav === 'home' ? 'active' : ''}">Início</a></li>
                             <li><a href="${resolvePageUrl('catalogo.html')}" class="${activeNav === 'catalogo' ? 'active' : ''}">Catálogo</a></li>
-                            <li><a href="${resolvePageUrl('catalogo.html')}?categoria=cafes-especiais">Cafés</a></li>
-                            <li><a href="${resolvePageUrl('catalogo.html')}?categoria=acessorios-e-moedores">Moedores</a></li>
-                            <li><a href="${resolvePageUrl('index.html')}#vip">Lista VIP</a></li>
+                            <li><a href="${resolvePageUrl('b2b-portal.html')}" class="${activeNav === 'b2b' ? 'active' : ''}">Portal B2B</a></li>
+                            <li><a href="${resolvePageUrl('cursos.html')}" class="${activeNav === 'cursos' ? 'active' : ''}">Cursos</a></li>
+                            <li><a href="${resolvePageUrl('visita-torrefacao.html')}" class="${activeNav === 'visita' ? 'active' : ''}">Visita</a></li>
+                            <li><a href="${resolvePageUrl('faq-contato.html')}" class="${activeNav === 'faq' ? 'active' : ''}">FAQ</a></li>
                         </ul>
                         <div class="nav-actions">
+                            ${authLinkHtml}
                             <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir sacola">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -166,8 +265,12 @@
                         </div>
                         <div class="footer-links">
                             <a href="${resolvePageUrl('catalogo.html')}">Catálogo</a>
-                            <a href="${resolvePageUrl('catalogo.html')}?categoria=cafes-especiais">Cafés Especiais</a>
-                            <a href="${resolvePageUrl('catalogo.html')}?categoria=acessorios-e-moedores">Moedores</a>
+                            <a href="${resolvePageUrl('meus-pedidos.html')}">Meus Pedidos</a>
+                            <a href="${resolvePageUrl('trocas-devolucoes.html')}">Trocas e Devoluções</a>
+                            <a href="${resolvePageUrl('b2b-portal.html')}">Portal B2B</a>
+                            <a href="${resolvePageUrl('cursos.html')}">Cursos</a>
+                            <a href="${resolvePageUrl('visita-torrefacao.html')}">Visita à Torrefação</a>
+                            <a href="${resolvePageUrl('faq-contato.html')}">FAQ &amp; Contato</a>
                         </div>
                         <p class="copyright">&copy; 2026 Aroma &amp; Fogo — Torrefação Artesanal</p>
                     </div>
@@ -189,10 +292,36 @@
                             <span>Subtotal</span>
                             <strong id="cart-total">R$ 0,00</strong>
                         </div>
-                        <button class="btn btn-gold btn-full" id="checkout-btn" type="button">Finalizar Compra</button>
+                        <div class="drawer-actions">
+                            <button class="btn btn-gold btn-full" id="checkout-btn" type="button">Finalizar Compra</button>
+                            <a class="btn btn-outline btn-full" href="${resolvePageUrl('carrinho.html')}">Ver Carrinho Completo</a>
+                        </div>
                     </div>
                 </aside>
                 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+                <!-- Widget Flutuante do Agente de IA (RAG) -->
+                <button class="rag-fab" id="rag-fab" type="button" aria-label="Abrir assistente de IA">
+                    ☕ Assistente IA
+                </button>
+                <section class="rag-panel" id="rag-panel" hidden aria-label="Chat com Assistente Aroma & Fogo">
+                    <div class="rag-panel-header">
+                        <div>
+                            <strong>Barista IA • Aroma &amp; Fogo</strong>
+                            <small>Baseado na FAQ oficial (RAG)</small>
+                        </div>
+                        <button class="cart-close" id="rag-close" type="button" aria-label="Fechar chat">&times;</button>
+                    </div>
+                    <div class="rag-messages" id="rag-messages">
+                        <div class="rag-msg rag-msg--bot">
+                            Olá! Sou o assistente da Aroma &amp; Fogo. Pergunte sobre pedidos, frete grátis, retirada em Porto Alegre, pagamentos, trocas, cafés ou Portal B2B.
+                        </div>
+                    </div>
+                    <form class="rag-form" id="rag-form">
+                        <input type="text" id="rag-input" placeholder="Digite sua dúvida..." required>
+                        <button type="submit" class="btn btn-gold btn-sm">Enviar</button>
+                    </form>
+                </section>
             `;
         }
 
@@ -252,7 +381,43 @@
                     return;
                 }
                 toggleCart(false);
-                showToast('Checkout (Fase 2) em breve! Seus itens estão salvos na sacola.');
+                window.location.href = resolvePageUrl('checkout.html');
+            });
+        }
+
+        // Eventos do Widget RAG
+        const ragFab = document.getElementById('rag-fab');
+        const ragPanel = document.getElementById('rag-panel');
+        const ragClose = document.getElementById('rag-close');
+        const ragForm = document.getElementById('rag-form');
+        const ragInput = document.getElementById('rag-input');
+        const ragMessages = document.getElementById('rag-messages');
+
+        const toggleRag = (open) => {
+            if (!ragPanel) return;
+            ragPanel.hidden = !open;
+            if (open && ragInput) ragInput.focus();
+        };
+
+        if (ragFab) ragFab.addEventListener('click', () => toggleRag(ragPanel.hidden));
+        if (ragClose) ragClose.addEventListener('click', () => toggleRag(false));
+
+        if (ragForm && ragMessages && ragInput) {
+            ragForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const q = ragInput.value.trim();
+                if (!q) return;
+
+                ragMessages.insertAdjacentHTML('beforeend', `<div class="rag-msg rag-msg--user">${escapeHtml(q)}</div>`);
+                ragInput.value = '';
+                ragMessages.scrollTop = ragMessages.scrollHeight;
+
+                const res = await window.AromaAPI.askAgent(q);
+                ragMessages.insertAdjacentHTML(
+                    'beforeend',
+                    `<div class="rag-msg rag-msg--bot">${escapeHtml(res.answer)}</div>`
+                );
+                ragMessages.scrollTop = ragMessages.scrollHeight;
             });
         }
     };
@@ -375,13 +540,24 @@
     };
 
     window.AromaUI = {
+        STORE_PICKUP_INFO,
         resolveAssetUrl,
         resolvePageUrl,
         formatCents,
         escapeHtml,
         grindLabel,
         showToast,
+        loadCart,
+        saveCart,
+        clearCart,
+        updateCartItemQty,
+        removeCartItem,
+        loadAppliedCoupon,
+        saveAppliedCoupon,
+        calculateDiscountCents,
+        calculateShippingByState,
         addToCart,
+        renderCart,
         renderSharedLayout,
         initScrollReveal,
         renderProductCard,
