@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Portal B2B — Aroma &amp; Fogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/_shared/globals.css">
+</head>
+<body>
+    <div id="shared-navbar"></div>
+
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Navegação estrutural">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <a href="b2b-portal.html">Portal B2B</a>
+                <span>/</span>
+                <span>Cadastro Empresarial</span>
+            </nav>
+            <span class="eyebrow">Exclusivo para CNPJ</span>
+            <h1>Cadastro Portal Corporativo (B2B)</h1>
+            <p class="section-lead">Para cafeterias, restaurantes, hotéis, empresas e lojas de varejo. Análise comercial em até 2 dias úteis.</p>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 48px;">
+            <div class="container">
+                <div class="auth-card" style="max-width: 760px;">
+                    <form id="b2b-register-form" class="form-grid">
+                        <div class="col-12">
+                            <h2 style="font-size: 1.5rem; margin-bottom: 6px;">Dados da Empresa</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Pessoa física não pode acessar o Portal B2B — utilize a loja normal para compras com CPF.</p>
+                        </div>
+
+                        <div class="filter-group col-6">
+                            <label for="b2b-company">Razão Social</label>
+                            <input id="b2b-company" name="companyName" class="input-field" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-trade">Nome Fantasia</label>
+                            <input id="b2b-trade" name="tradeName" class="input-field">
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-cnpj">CNPJ (obrigatório)</label>
+                            <input id="b2b-cnpj" name="cnpj" class="input-field" placeholder="00.000.000/0001-00" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-segment">Segmento</label>
+                            <select id="b2b-segment" name="segment" class="select-field" required>
+                                <option value="cafeteria">Cafeteria</option>
+                                <option value="restaurante">Restaurante</option>
+                                <option value="hotel">Hotel</option>
+                                <option value="varejo">Loja de Varejo</option>
+                                <option value="empresa">Empresa / Escritório</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12" style="margin-top: 8px;">
+                            <h2 style="font-size: 1.5rem;">Responsável &amp; Acesso</h2>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-name">Nome do Responsável</label>
+                            <input id="b2b-name" name="name" class="input-field" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-phone">Telefone Comercial</label>
+                            <input id="b2b-phone" name="phone" class="input-field" placeholder="(51) 3333-4444" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-email">E-mail Corporativo</label>
+                            <input id="b2b-email" name="email" class="input-field" type="email" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label for="b2b-password">Senha de Acesso</label>
+                            <input id="b2b-password" name="password" class="input-field" type="password" minlength="6" required>
+                        </div>
+
+                        <div class="col-12" style="margin-top: 8px;">
+                            <h2 style="font-size: 1.5rem;">Endereço Comercial</h2>
+                        </div>
+                        <div class="filter-group col-4">
+                            <label>CEP</label>
+                            <input name="zipCode" class="input-field" placeholder="90570-080" pattern="^\\d{5}-?\\d{3}$" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label>Rua / Avenida</label>
+                            <input name="street" class="input-field" required>
+                        </div>
+                        <div class="filter-group col-2">
+                            <label>Número</label>
+                            <input name="number" class="input-field" required>
+                        </div>
+                        <div class="filter-group col-4">
+                            <label>Bairro</label>
+                            <input name="neighborhood" class="input-field" required>
+                        </div>
+                        <div class="filter-group col-6">
+                            <label>Cidade</label>
+                            <input name="city" class="input-field" required>
+                        </div>
+                        <div class="filter-group col-2">
+                            <label>UF</label>
+                            <input name="state" class="input-field" maxlength="2" placeholder="RS" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="documentsSubmitted" required>
+                                Confirmo o envio da documentação cadastral da empresa (Cartão CNPJ / Contrato Social) para análise comercial.
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-gold btn-full">Solicitar Cadastro B2B</button>
+                        </div>
+                    </form>
+                    <p class="form-feedback" id="b2b-reg-feedback" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="../js/_shared/api.js"></script>
+    <script src="../js/_shared/utils.js"></script>
+    <script src="../js/b2b-cadastro.js"></script>
+</body>
+</html>

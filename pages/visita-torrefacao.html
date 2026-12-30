@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visita Guiada à Torrefação — Aroma &amp; Fogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/_shared/globals.css">
+</head>
+<body>
+    <div id="shared-navbar"></div>
+
+    <header class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Navegação estrutural">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Visita à Torrefação</span>
+            </nav>
+            <span class="eyebrow">Experiência Presencial • Porto Alegre / RS</span>
+            <h1>Visite Nossa Torrefação</h1>
+            <p class="section-lead">Conheça de perto nosso processo de torra artesanal sob demanda, faça degustação guiada e tire dúvidas com nossos Q-Graders.</p>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 48px;">
+            <div class="container">
+                <div class="checkout-layout">
+                    <div class="checkout-section" style="margin-bottom: 0;">
+                        <h2 style="margin-bottom: 18px;">Agendar Visita Guiada</h2>
+                        <form id="visit-form" class="form-grid">
+                            <div class="filter-group col-6">
+                                <label for="visit-name">Nome Completo</label>
+                                <input id="visit-name" name="visitorName" class="input-field" required>
+                            </div>
+                            <div class="filter-group col-6">
+                                <label for="visit-email">E-mail</label>
+                                <input id="visit-email" name="visitorEmail" class="input-field" type="email" required>
+                            </div>
+                            <div class="filter-group col-6">
+                                <label for="visit-phone">Telefone / WhatsApp</label>
+                                <input id="visit-phone" name="visitorPhone" class="input-field" placeholder="(51) 99999-0000" required>
+                            </div>
+                            <div class="filter-group col-3">
+                                <label for="visit-date">Data Desejada</label>
+                                <input id="visit-date" name="scheduledDate" class="input-field" type="date" required>
+                            </div>
+                            <div class="filter-group col-3">
+                                <label for="visit-qty">Visitantes</label>
+                                <input id="visit-qty" name="participantsCount" class="input-field" type="number" min="1" max="15" value="2" required>
+                            </div>
+                            <div class="filter-group col-12">
+                                <label for="visit-notes">Interesses ou Observações (opcional)</label>
+                                <textarea id="visit-notes" name="notes" class="textarea-field" rows="3" placeholder="Ex: degustação de microlotes, processo de torra, parceria B2B..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-gold btn-full">Solicitar Agendamento</button>
+                            </div>
+                        </form>
+                        <p class="form-feedback" id="visit-feedback" aria-live="polite"></p>
+                    </div>
+
+                    <aside class="info-panel" style="margin-top: 0;">
+                        <h3>Loja Física &amp; Torrefação</h3>
+                        <p><strong>AROMA &amp; FOGO</strong></p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 8px 0;">
+                            Avenida teste 170, Bairro Exemplo<br>
+                            Porto Alegre - RS • CEP 00000-000
+                        </p>
+                        <p style="font-size: 0.88rem; margin-bottom: 12px;">
+                            <strong>Horário:</strong> Segunda a Sexta, 9h às 18h
+                        </p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">
+                            Dúvidas sobre grupos ou visitas corporativas?<br>
+                            E-mail: <code>aroma&amp;fogo@sac.com</code><br>
+                            Telefone: <code>(51) 0000-0000</code>
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <div id="shared-cart-drawer"></div>
+
+    <script src="../js/_shared/api.js"></script>
+    <script src="../js/_shared/utils.js"></script>
+    <script src="../js/visita-torrefacao.js"></script>
+</body>
+</html>
